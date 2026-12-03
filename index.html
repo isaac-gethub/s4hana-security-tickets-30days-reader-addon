@@ -17,8 +17,9 @@ dl{margin:0}dt{font-weight:700;color:var(--navy);margin-top:8px}dd{margin:0 0 4p
 .err{color:var(--err);font-size:14px}.sign{max-width:440px;margin:24px auto;padding:0 14px}
 @media (min-width:601px){:root{--fs:16.5px}h1{font-size:26px}}
 @media (min-width:880px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .card{margin:0}}
+.gdv details{border:1px solid var(--line);border-radius:8px;margin:5px 0;background:var(--panel)}.gdv summary{cursor:pointer;padding:7px 10px;font-weight:700;font-size:14px}.gdv details p{margin:0;padding:0 10px 9px;font-size:14px;line-height:1.45}.gdv h1{font-size:19px;margin:6px 0}.gdv .btn{width:auto;padding:7px 12px;font-size:13px;margin:2px 0 6px;display:inline-block;text-decoration:none}.tb{height:34px;min-width:34px;padding:0 9px;font-size:13px}
 </style></head><body>
-<div class="top"><div class="t"><small>TIB Systems LLC · Beyond the day-to-day</small><b>S/4HANA Security Add-On Modules</b></div><button class="tb hide" id="so" type="button">Sign out</button></div>
+<div class="top"><div class="t"><small>TIB Systems LLC · Beyond the day-to-day</small><b>S/4HANA Security Add-On Modules</b></div><button class="tb hide" id="gd" type="button">Guide</button><button class="tb hide" id="so" type="button">Sign out</button></div>
 <section id="sign" class="sign"><div class="card"><h2>Sign in</h2><p class="muted">Use the same email and password as your other TIB courses.</p><label>Email</label><input id="em" type="email" autocomplete="username"><label>Password</label><input id="pw" type="password" autocomplete="current-password"><button class="btn" id="go" type="button">Sign in</button><div class="err" id="er"></div></div></section>
 <main id="app" class="wrap hide"></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -35,6 +36,8 @@ function home(){cur=null;var p=prog();
   G.forEach(function(m,i){var q=p[m.id];h+='<div class="card"><span class="chip">Module '+m.n+'</span>'+(q?'<span class="chip ok">Quiz '+q.s+'/'+q.t+'</span>':'')+'<h2>'+E(m.title)+'</h2><p>'+E(m.why)+'</p><p class="muted">About '+m.mins+' minutes</p><button class="btn" data-o="'+i+'" type="button">Open module</button></div>'});
   (window.GAPSOON||[]).forEach(function(s){h+='<div class="card"><span class="chip no">'+E(s[1])+'</span><h2>'+E(s[0])+'</h2><p class="muted">Not built yet.</p></div>'});
   $('app').innerHTML=h+'</div>';window.scrollTo(0,0)}
+var GD=[['What this is','Four short modules (45 to 60 minutes each) for skills that job adverts ask for and the thirty days do not teach.'],['The modules','1. ECC to S/4HANA security migration. 2. BW/4HANA analysis authorizations. 3. SAP BusinessObjects security. 4. FUE and SAP licensing basics for security teams.'],['How to use a module','Learn first, then Terms (14 key terms), then Interview questions (6; say your answer aloud before opening the model answer), then the Quiz (6 questions; Try again repeats it).'],['Which modules to take','In the Hands-On Reader, run the job-ad matcher on real adverts. Take only the modules that match the gaps it lists. One module per sitting is enough.'],['Where this fits in your roadmap','This is stage 7 of the Trainee Roadmap, in the Help menu of the Hands-On Reader. Do the Reader stages first.'],['What it is not','Study material, not project experience. Do not claim you have done a migration, a BW or BusinessObjects build, or a licensing audit unless you have. Senior roles often ask for ten to twelve years. Neither course guarantees a job.'],['Sign-in and results','Same email and password as the Reader. Quiz results are kept on the device and browser you used.']];
+function guide(){cur=null;var h='<div class="gdv"><button class="btn alt" id="bk" type="button">‹ All modules</button><h1>Guide</h1>'+GD.map(function(x,i){return '<details'+(i===0?' open':'')+'><summary>'+E(x[0])+'</summary><p>'+E(x[1])+'</p></details>'}).join('')+'<a class="btn" href="https://security-tickets-30-days-reader.vercel.app" target="_blank" rel="noopener">Open the Thirty Days Hands-On Reader</a></div>';$('app').innerHTML=h;window.scrollTo(0,0);$('bk').onclick=home}
 function show(i){cur=G[i];tab='learn';draw()}
 function draw(){var m=cur,h='<button class="btn alt" id="bk" type="button">‹ All modules</button><h1>Module '+m.n+': '+E(m.title)+'</h1><div class="tabs">'+[['learn','Learn'],['terms','Terms'],['iq','Interview questions'],['quiz','Quiz']].map(function(t){return '<button data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'" type="button">'+t[1]+'</button>'}).join('')+'</div>';
   if(tab==='learn')m.sections.forEach(function(s){h+='<div class="card"><h2>'+E(s[0])+'</h2>'+s[1].map(function(x){return '<p>'+E(x)+'</p>'}).join('')+'</div>'});
@@ -52,9 +55,10 @@ function quiz(m){var i=0,sc=0,box=$('qz');
       box.querySelector('#nx').onclick=function(){delete box.dataset.l;i++;if(i<m.quiz.length)q();else{setProg(m.id,{s:sc,t:m.quiz.length});box.innerHTML='<div class="card"><h2>Result: '+sc+' of '+m.quiz.length+'</h2><p>'+(sc>=5?'Strong. Move on to the interview questions and say your answers aloud.':'Re-read the Learn tab, then try again.')+'</p><button class="btn" id="rt" type="button">Try again</button></div>';box.querySelector('#rt').onclick=function(){i=0;sc=0;q()}}}}}
   q()}
 $('app').addEventListener('click',function(e){var b=e.target.closest('button[data-o]');if(b)show(+b.getAttribute('data-o'))});
-async function st(){var s=await sb.auth.getSession(),ses=s.data&&s.data.session;$('sign').classList.toggle('hide',!!ses);$('app').classList.toggle('hide',!ses);$('so').classList.toggle('hide',!ses);if(ses)home()}
+async function st(){var s=await sb.auth.getSession(),ses=s.data&&s.data.session;$('sign').classList.toggle('hide',!!ses);$('app').classList.toggle('hide',!ses);$('so').classList.toggle('hide',!ses);$('gd').classList.toggle('hide',!ses);if(ses)home()}
 $('go').onclick=async function(){$('er').textContent='';var r=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(r.error){$('er').textContent='Sign-in failed. Check your email and password.';return}$('pw').value='';st()};
 $('so').onclick=async function(){await sb.auth.signOut();st()};
+$('gd').onclick=guide;
 st();
 })();
 </script></body></html>
