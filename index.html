@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S/4HANA Security Add-On Modules · TIB Systems</title>
+<style>
+:root{--bg:#f4f6f9;--panel:#fff;--ink:#1c2430;--muted:#5b6678;--line:#dfe4ec;--navy:#1f3864;--blue:#0b5cad;--soft:#e8f1fc;--err:#b42318;--ok:#157347;--fs:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#11151b;--panel:#191f27;--ink:#e6eaf0;--muted:#9aa4b5;--line:#2a3340;--navy:#8fbcf2;--blue:#5aa2ef;--soft:#1c2a3b;--err:#f97066;--ok:#4cc38a}}
+*{box-sizing:border-box}html,body{margin:0}body{font:var(--fs)/1.5 Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}button{font:inherit;cursor:pointer}.hide{display:none!important}
+.top{position:sticky;top:0;z-index:20;background:#1f3864;color:#fff;padding:8px 12px;display:flex;gap:8px;align-items:center}.top .t{flex:1;min-width:0;line-height:1.2}.top small{opacity:.8;font-size:11px;letter-spacing:.05em;text-transform:uppercase;display:block}.top b{font-size:15px}
+.tb{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:8px;height:40px;padding:0 12px;font-weight:700}
+.wrap{max-width:860px;margin:0 auto;padding:12px 12px 80px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+h1{font-size:22px;color:var(--navy);margin:4px 0}h2{font-size:18px;color:var(--navy);margin:0 0 6px}h3{font-size:15px;color:var(--blue);margin:10px 0 4px}.muted{color:var(--muted);font-size:14px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700;margin:8px 8px 0 0}.btn.alt{background:var(--panel);color:var(--blue);border:2px solid var(--blue)}
+input{width:100%;font:inherit;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);margin:3px 0 8px}label{font-size:14px;color:var(--muted)}
+.chip{display:inline-block;background:var(--soft);color:var(--blue);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:2px 4px 2px 0}.chip.ok{background:#e4f5ec;color:var(--ok)}.chip.no{background:#fdf0ee;color:#7b241c}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:var(--blue);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+dl{margin:0}dt{font-weight:700;color:var(--navy);margin-top:8px}dd{margin:0 0 4px}details{margin:6px 0}summary{cursor:pointer;font-weight:700}.ans{background:var(--soft);border-radius:8px;padding:10px;margin:6px 0;white-space:pre-wrap}
+.o{display:block;width:100%;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0}.o.good{background:#e4f5ec;border-color:var(--ok)}.o.bad{background:#fdf0ee;border-color:var(--err)}
+.err{color:var(--err);font-size:14px}.sign{max-width:440px;margin:24px auto;padding:0 14px}
+@media (min-width:601px){:root{--fs:16.5px}h1{font-size:26px}}
+@media (min-width:880px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .card{margin:0}}
+</style></head><body>
+<div class="top"><div class="t"><small>TIB Systems LLC · Beyond the day-to-day</small><b>S/4HANA Security Add-On Modules</b></div><button class="tb hide" id="so" type="button">Sign out</button></div>
+<section id="sign" class="sign"><div class="card"><h2>Sign in</h2><p class="muted">Use the same email and password as your other TIB courses.</p><label>Email</label><input id="em" type="email" autocomplete="username"><label>Password</label><input id="pw" type="password" autocomplete="current-password"><button class="btn" id="go" type="button">Sign in</button><div class="err" id="er"></div></div></section>
+<main id="app" class="wrap hide"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="modules.js"></script>
+<script>
+(function(){
+var sb=supabase.createClient('https://blfgwysgekfqhcafofhe.supabase.co','sb_publishable_ThLetpd4hj49fjce-kXoFA_v4ghwIqV');
+var $=function(i){return document.getElementById(i)},E=function(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+var G=window.GAP||[],cur=null,tab='learn',PK='gap_prog';
+function prog(){try{return JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){return {}}}
+function setProg(id,v){try{var p=prog();p[id]=v;localStorage.setItem(PK,JSON.stringify(p))}catch(e){}}
+function home(){cur=null;var p=prog();
+  var h='<h1>Close the gaps the job ads list</h1><p class="muted">Short add-on modules for topics beyond the 30-day course. Each has a plain-words walkthrough, terms, interview questions with model answers, and a quiz. They teach the ideas and the vocabulary. They do not replace project experience, so be honest about that in interviews.</p><div class="grid">';
+  G.forEach(function(m,i){var q=p[m.id];h+='<div class="card"><span class="chip">Module '+m.n+'</span>'+(q?'<span class="chip ok">Quiz '+q.s+'/'+q.t+'</span>':'')+'<h2>'+E(m.title)+'</h2><p>'+E(m.why)+'</p><p class="muted">About '+m.mins+' minutes</p><button class="btn" data-o="'+i+'" type="button">Open module</button></div>'});
+  (window.GAPSOON||[]).forEach(function(s){h+='<div class="card"><span class="chip no">'+E(s[1])+'</span><h2>'+E(s[0])+'</h2><p class="muted">Not built yet.</p></div>'});
+  $('app').innerHTML=h+'</div>';window.scrollTo(0,0)}
+function show(i){cur=G[i];tab='learn';draw()}
+function draw(){var m=cur,h='<button class="btn alt" id="bk" type="button">‹ All modules</button><h1>Module '+m.n+': '+E(m.title)+'</h1><div class="tabs">'+[['learn','Learn'],['terms','Terms'],['iq','Interview questions'],['quiz','Quiz']].map(function(t){return '<button data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'" type="button">'+t[1]+'</button>'}).join('')+'</div>';
+  if(tab==='learn')m.sections.forEach(function(s){h+='<div class="card"><h2>'+E(s[0])+'</h2>'+s[1].map(function(x){return '<p>'+E(x)+'</p>'}).join('')+'</div>'});
+  if(tab==='terms')h+='<div class="card"><dl>'+m.terms.map(function(t){return '<dt>'+E(t[0])+'</dt><dd>'+E(t[1])+'</dd>'}).join('')+'</dl></div>';
+  if(tab==='iq'){h+='<p class="muted">Say your answer aloud first, then open the model answer.</p>';m.iq.forEach(function(q){h+='<div class="card"><b>'+E(q[0])+'</b><details><summary>Show a model answer</summary><div class="ans">'+E(q[1])+'</div></details></div>'})}
+  if(tab==='quiz'){h+='<div id="qz"></div>'}
+  $('app').innerHTML=h;window.scrollTo(0,0);
+  $('bk').onclick=home;
+  $('app').querySelector('.tabs').onclick=function(e){var b=e.target.closest('button[data-t]');if(b){tab=b.getAttribute('data-t');draw()}};
+  if(tab==='quiz')quiz(m)}
+function quiz(m){var i=0,sc=0,box=$('qz');
+  function q(){var x=m.quiz[i];box.innerHTML='<div class="card"><div class="muted">Question '+(i+1)+' of '+m.quiz.length+'</div><p><b>'+E(x.q)+'</b></p>'+x.opts.map(function(o,k){return '<button class="o" data-k="'+k+'" type="button">'+E(o)+'</button>'}).join('')+'<div id="fb"></div></div>';
+    box.querySelector('.card').onclick=function(e){var b=e.target.closest('.o');if(!b||box.dataset.l)return;box.dataset.l='1';var k=+b.getAttribute('data-k');if(k===x.a){sc++;b.classList.add('good')}else{b.classList.add('bad');box.querySelectorAll('.o')[x.a].classList.add('good')}
+      box.querySelector('#fb').innerHTML='<div class="ans">'+E(x.why)+'</div><button class="btn" id="nx" type="button">'+(i+1<m.quiz.length?'Next':'See result')+'</button>';
+      box.querySelector('#nx').onclick=function(){delete box.dataset.l;i++;if(i<m.quiz.length)q();else{setProg(m.id,{s:sc,t:m.quiz.length});box.innerHTML='<div class="card"><h2>Result: '+sc+' of '+m.quiz.length+'</h2><p>'+(sc>=5?'Strong. Move on to the interview questions and say your answers aloud.':'Re-read the Learn tab, then try again.')+'</p><button class="btn" id="rt" type="button">Try again</button></div>';box.querySelector('#rt').onclick=function(){i=0;sc=0;q()}}}}}
+  q()}
+$('app').addEventListener('click',function(e){var b=e.target.closest('button[data-o]');if(b)show(+b.getAttribute('data-o'))});
+async function st(){var s=await sb.auth.getSession(),ses=s.data&&s.data.session;$('sign').classList.toggle('hide',!!ses);$('app').classList.toggle('hide',!ses);$('so').classList.toggle('hide',!ses);if(ses)home()}
+$('go').onclick=async function(){$('er').textContent='';var r=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(r.error){$('er').textContent='Sign-in failed. Check your email and password.';return}$('pw').value='';st()};
+$('so').onclick=async function(){await sb.auth.signOut();st()};
+st();
+})();
+</script></body></html>
